@@ -149,7 +149,11 @@ trait DomHelper {
     public function image_name($url)
     {
         $path = pathinfo($url);
-        return $this->fileName($path['filename']);
+
+        // Remove the size part from the filename if it's a thumbnail
+        $filename = preg_replace('/-\d+x\d+$/', '', $path['filename']);
+
+        return $this->fileName($filename);
     }
 
     public function site_title()
@@ -181,7 +185,7 @@ trait DomHelper {
     {
         $blacklist = Option::check('blacklist') ? Option::get('blacklist') : [];
 
-        if (empty($blacklist)) {
+        if ( is_array($blacklist) ) {
             return $blacklist;
         }
         
