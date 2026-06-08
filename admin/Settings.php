@@ -1,11 +1,11 @@
 <?php
 namespace Pagup\Bialty;
-use Pagup\Bialty\Core\Asset;
-use Pagup\Bialty\Controllers\DomController;
-use Pagup\Bialty\Controllers\NoticeController;
-use Pagup\Bialty\Controllers\MetaboxController;
-use Pagup\Bialty\Controllers\OptionsController;
-use Pagup\Bialty\Controllers\SettingsController;
+use \Pagup\Bialty\Core\Asset;
+use \Pagup\Bialty\Controllers\DomController;
+use \Pagup\Bialty\Controllers\NoticeController;
+use \Pagup\Bialty\Controllers\MetaboxController;
+use \Pagup\Bialty\Controllers\OptionsController;
+use \Pagup\Bialty\Controllers\SettingsController;
 
 //require \Pagup\Bialty\Core\Plugin::path('vendor/persist-admin-notices-dismissal/persist-admin-notices-dismissal.php');
 
@@ -21,6 +21,8 @@ class Settings {
 
         add_action( 'wp_ajax_bialty_options', array( &$settings, 'save_options' ) );
         add_action( 'wp_ajax_bialty_onboarding', array( &$settings, 'onboarding' ) );
+
+        add_action('wp_ajax_bialty_search_posts', array( &$settings, 'search_posts_callback' ) );
 
         // Add metabox to post-types
         add_action( 'add_meta_boxes', array(&$metabox, 'add_metabox') );
