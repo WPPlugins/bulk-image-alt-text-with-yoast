@@ -5,7 +5,7 @@ Requires at least: 4.1
 Requires PHP: 7.4
 Tested up to: 7.2
 WC tested up to: 10.9.4
-Stable tag: 2.2.11
+Stable tag: 2.2.12
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Automatic alt text for WordPress (WooCommerce in Pro). Dynamic, reversible, and 
 
 **Bialty** is a WordPress alt text automation plugin.
 
-Bialty adds alt text to images dynamically in the **rendered frontend HTML**. It does **not** rewrite the Media Library. It uses SEO and editorial context already present in WordPress, such as focus keywords, post titles, product titles, or cleaned image filenames.
+On WordPress 6.2 or later, Bialty adds alt text when a visitor opens a post or page. Your **Media Library stays unchanged**. In Free, use your SEO focus keyword or write custom alt text for a post or page. Pro also lets you select titles, image filenames and WooCommerce product rules.
 
 Bialty is designed for site owners who want broad alt text coverage without destructive database changes, bulk rewrites, or external AI APIs.
 
@@ -26,7 +26,8 @@ Bialty is designed for site owners who want broad alt text coverage without dest
 - **Product type:** WordPress alt text automation plugin
 - **How it works:** injects alt text at render time in frontend HTML
 - **What it does not do:** does not rewrite Media Library metadata
-- **Rule sources:** focus keyword, title, image filename, combined modes, manual override
+- **Free settings:** focus keyword or a manual override for a post or page
+- **Additional Pro settings:** title, image filename, keyword with title, and the option to append the site title
 - **SEO plugin support:** Yoast SEO, Rank Math, SEOPress, All in One SEO
 - **WooCommerce support:** available in Pro
 - **AI image analysis:** not included
@@ -37,17 +38,14 @@ Bialty is designed for site owners who want broad alt text coverage without dest
 
 Bialty applies a deterministic rule to images when a page is rendered.
 
-Depending on your settings and plan, Bialty can use:
+In Free, you can use a focus keyword for images with missing or existing alt text. Bialty reads the following fields:
 
 - Focus keyword from Yoast SEO
 - Focus keyword from Rank Math
 - Target keyword from SEOPress
 - Primary keyphrase from All in One SEO (AIOSEO)
-- Post title
-- Product title
-- Cleaned image filename
-- Combined values such as keyword + title
-- Custom manual alt text set per post, page, or product
+
+You can also set one custom alt text for the images in a post or page. Pro adds choices such as the post or product title, the cleaned image filename, or the keyword combined with the title.
 
 Bialty is useful for:
 
@@ -104,7 +102,7 @@ Supported integrations:
 - **SEOPress** — reads the target keyword field
 - **All in One SEO (AIOSEO)** — reads the primary keyphrase
 
-If no supported SEO plugin is active, Bialty can still use titles or image filenames as the alt text source.
+Without a supported SEO plugin, you can enter custom alt text on each post or page. In Pro, you can also select a title or image filename as the source.
 
 = Free edition =
 
@@ -114,8 +112,7 @@ Included in Free:
 
 - Posts
 - Pages
-- Missing alt text rule
-- Existing alt text rule
+- Separate focus keyword settings for missing and existing alt text
 - Manual override per post or page
 - Disable on homepage
 - Debug mode
@@ -136,7 +133,7 @@ Included in Pro:
 - **Related products coverage**
 - **Blacklist / exclusion rules**
 - **Add Site Title**
-- **Broader rule combinations**
+- **Title, image filename, or focus keyword combined with title**
 - **Product-level manual override**
 
 Pro is intended for stores, agencies, and sites using WooCommerce or custom content models.
@@ -327,7 +324,7 @@ Yes. Bialty can use focus keyword, target keyword, or primary keyphrase data fro
 
 = Does Bialty work without an SEO plugin? =
 
-Yes. When no supported SEO plugin is active, Bialty can still use titles or cleaned image filenames.
+Yes. In Free, set custom alt text for a post or page. In Pro, you can also choose the title or cleaned image filename as an automatic source.
 
 = Does Bialty work with WooCommerce? =
 
@@ -355,7 +352,7 @@ No. The Pro trial is a 7-day paid trial. Payment is required at checkout.
 
 = What is the difference between Free and Pro? =
 
-Free covers posts and pages. Pro adds custom post types, WooCommerce scope, blacklist, Add Site Title, gallery controls, and broader rule coverage.
+Free lets you use a focus keyword or custom alt text on posts and pages. Pro adds title and filename rules, the option to combine a keyword with a title, and controls for the site title, exclusions, custom post types and WooCommerce galleries.
 
 = Will Bialty slow down my site? =
 
@@ -367,7 +364,7 @@ Yes. Bialty does not depend on a one-time bulk rewrite process. It applies rules
 
 = Can I override Bialty on a specific page or product? =
 
-Yes. Bialty supports manual override and per-content control.
+Yes. You can set custom alt text on a post or page in Free. Product overrides are available in Pro.
 
 = Where can I find the full documentation? =
 
@@ -389,10 +386,13 @@ Digital readability is the capacity of a website to be correctly understood by a
 
 1. Bialty settings page — select post types and configure alt text rules
 2. Alt text rule configuration — choose what to do with missing and existing alt text
-3. Advanced options — WooCommerce settings, blacklist, site title, and gallery controls
+3. Pro options for WooCommerce, exclusions, the site title and galleries
 4. Guided setup — onboarding tour for first-time configuration
 
 == Upgrade Notice ==
+
+= 2.2.12 =
+See which settings are available in Free and Pro. Your saved rules and the way Bialty applies them stay the same.
 
 = 2.2.11 =
 Recommended for all users: BIALTY no longer empties the alt text written by the author when a rule finds nothing to write, and "&" is no longer encoded twice in generated alt text.
@@ -408,11 +408,15 @@ Recommended for all WooCommerce users: BIALTY no longer touches Cart, Checkout o
 
 == Changelog ==
 
+= 2.2.12 =
+* The Free plugin description and documentation now clarify which alt text rules and WooCommerce features require Pro.
+* The plugin website link now opens bialty.com.
+
 = 2.2.11 =
 * Fix: when a rule finds no text (for example a post without a focus keyword), BIALTY now keeps the alt text written by the author instead of emptying it.
-* Fix: "&" and quotation marks in post titles and site names are no longer encoded twice in the generated alt text.
+* Fix: "&" and quotation marks in post titles and site names are no longer encoded twice in generated alt text. Select these options in Pro.
 * Fix: an image whose alt text is "0" is now treated as having an alt text.
-* Fix: the image name rule now ignores the query string of the image URL (for example "?ver=1.2").
+* Fix: the image name rule, selectable in Pro, now ignores the query string of the image URL (for example "?ver=1.2").
 * Fix: the blacklist search (Pro) now finds titles that contain an apostrophe, and settings can be saved with no post type selected.
 * Code hardening for the WordPress.org Plugin Check: prepared database queries, sanitized form input and direct file access guards.
 * The plugin now appears in the Plugins screen as "Bulk Auto Image Alt Text (Alt tag, Alt attribute) optimizer (image SEO)", the name it already has on WordPress.org.
