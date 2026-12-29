@@ -5,7 +5,7 @@
 * Plugin URI: https://bialty.com/
 * Description: Add missing image alt text to posts and pages using your SEO focus keyword. Your Media Library stays unchanged. WooCommerce support is available in Pro.
 * Author: Pagup
-* Version: 2.2.12
+* Version: 2.2.13
 * Author URI: https://pagup.com/
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html

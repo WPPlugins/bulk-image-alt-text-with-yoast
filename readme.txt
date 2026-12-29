@@ -5,7 +5,7 @@ Requires at least: 4.1
 Requires PHP: 7.4
 Tested up to: 7.2
 WC tested up to: 10.9.4
-Stable tag: 2.2.12
+Stable tag: 2.2.13
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -391,6 +391,9 @@ Digital readability is the capacity of a website to be correctly understood by a
 
 == Upgrade Notice ==
 
+= 2.2.13 =
+If you change a setting while a save is in progress, save again to include your latest change.
+
 = 2.2.12 =
 See which settings are available in Free and Pro. Your saved rules and the way Bialty applies them stay the same.
 
@@ -407,6 +410,12 @@ Updates the bundled Freemius SDK and adds localized Agent Control task examples 
 Recommended for all WooCommerce users: BIALTY no longer touches Cart, Checkout or My Account markup.
 
 == Changelog ==
+
+= 2.2.13 =
+* BIALTY keeps later edits marked as unsaved when an earlier save finishes and prevents duplicate submissions.
+* The settings screen now fits small screens and shows translated alt text choices in all eight supported languages.
+* Settings and post search show clear error messages. Late search results no longer replace newer ones.
+* BIALTY no longer logs form data or search selections to the browser console.
 
 = 2.2.12 =
 * The Free plugin description and documentation now clarify which alt text rules and WooCommerce features require Pro.
